@@ -33,13 +33,33 @@
 .plate figcaption{font-size:12px}
 .bar em{font-size:14px}
 }
+.quick{display:flex;flex-wrap:wrap;gap:12px 22px}
+.quick a{font-size:14px;color:var(--accent)}
+.quick a:hover,.trail a:hover{text-decoration:underline;text-underline-offset:5px}
+#writing,#research{scroll-margin-top:30px}
+.notes .row{grid-template-columns:140px 1fr auto;gap:12px;align-items:start;padding:24px 0}
+.notes time,.notes small{display:block;letter-spacing:0;font-size:13px;font-weight:400}
+.notes small{margin-top:4px;color:var(--sub)}
+.notes p,.trail p{margin:5px 0 0;color:var(--sub);font-size:15px;line-height:1.8}
+#research{margin:60px 0 0}
+.trail{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-top:26px}
+.trail h3{margin:0;font:600 21px/1.55 var(--serif)}
+.trail a{display:inline-block;margin:14px 16px 0 0;color:var(--accent);font-size:14px}
+@media(max-width:800px){
+.notes .row{grid-template-columns:1fr auto;gap:8px}
+.notes time{display:flex;gap:14px;align-items:center}
+.notes small{margin:0}
+.trail{display:block}.trail>div+div{margin-top:32px}
+#research{margin-top:30px}
+}
 </style>
 <section class="mast">
 <div class="bio">
 <small lang="en">Zhiyong Yang</small>
 <h1>田野<i>与</i>代码</h1>
-<p>我是<b>杨智勇</b>，在河北大学读生物学博士。<br>我用相机记录跳蛛身上的颜色与斑纹，也在几十亿个碱基里，寻找它们的演化历史。</p>
-<a class="link" href="/about/">关于我 ↗</a>
+<p>我是<b>杨智勇</b>，河北大学生物学博士研究生，也是自然摄影师。</p>
+<p>有些跳蛛身上的蓝绿色，会随着镜头角度而变化。我想知道，这些颜色究竟是怎么来的？</p>
+<div class="quick"><a href="#writing">读文章 ↓</a><a href="#research">看研究 ↓</a><a href="/about/">关于我 ↗</a><a href="mailto:yangzy0124@gmail.com">写信 ↗</a></div>
 </div>
 <figure class="plate">
 <a href="/gallery/" aria-label="浏览影像：风里的草穗与云下的田野">
@@ -50,6 +70,27 @@
 <a class="browse" href="/gallery/">浏览影像 ↗</a>
 </figure>
 </section>
+<section id="writing">
 <div class="bar"><h2>最近写作 <em lang="en">Writing</em></h2><a href="/writing/">所有文章 →</a></div>
-{{ partial "rows.html" (first 5 (where site.RegularPages "Section" "post").ByDate.Reverse) }}
+<div class="notes">
+{{ range first 5 (where site.RegularPages "Section" "post").ByDate.Reverse }}
+<a class="row" href="{{ .RelPermalink }}">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}<small>约 {{ .ReadingTime }} 分钟</small></time>
+<div><strong>{{ .Title }}</strong>
+{{ with .Description }}<p>{{ . | plainify | truncate 100 }}</p>{{ else }}<p>{{ .Plain | truncate 66 }}</p>{{ end }}
+</div><span aria-hidden="true">↗</span></a>
+{{ end }}
+</div>
+</section>
+<section id="research">
+<div class="bar"><h2>研究手记 <em lang="en">Research</em></h2></div>
+<div class="trail">
+<div><h3>一枚鳞片，能解释多少颜色？</h3>
+<p>在显微镜下看 <i>Siler</i> 属跳蛛，有的鳞片像小刷子，有的表面光滑。我在尝试把照片里的颜色、鳞片形状和它们所在的位置一一对应起来。</p>
+<a href="/about/">我的研究 ↗</a></div>
+<div><h3>两种跳蛛的染色体，怎么比较？</h3>
+<p>把两套基因组里彼此对应的基因连起来，就能看出哪些片段还保留着相似的排列顺序。我把用到的数据、命令和作图步骤写进了笔记。</p>
+{{ with site.GetPage "/post/染色体共线性1" }}<a href="{{ .RelPermalink }}">共线性分析教程 ↗</a>{{ end }}</div>
+</div>
+</section>
 {{ end }}
