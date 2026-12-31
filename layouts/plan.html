@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="planner" data-year="{{ .Params.year }}">
+<small>FIELD &amp; CODE　/　{{ .Params.year }} 年度计划</small>
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<p class="hint">点 ✓ 标为完成，点 × 标为未完成。再点一次可撤销。年度成果和季度任务分别统计。</p>
+<p class="hint">计划公开。勾选和笔记只保存在当前浏览器，换设备或清除数据前请下载备份。</p>
+<noscript>请启用 JavaScript 来记录进度。</noscript>
+<div class="actions"><button id="backup">备份 JSON</button><button id="restore">导入备份</button><input hidden id="file" type="file" accept=".json"><button id="summary">导出复盘 Markdown</button><span role="status" id="save"></span></div>
+<div class="tabs">{{ range $i,$g := .Params.groups }}<a href="#{{ $g.id }}">{{ if $i }}Q{{ $i }}{{ else }}全年{{ end }}</a>{{ end }}</div>
+{{ range $i,$g := .Params.groups }}
+<section id="{{ $g.id }}">
+<h2>{{ if $i }}<em>Q{{ $i }}</em>{{ end }}{{ $g.title }}</h2>
+<div class="counts" aria-live="polite"></div><progress value="0" max="{{ len $g.items }}"></progress>
+{{ range $g.items }}
+<div class="task" data-key="{{ index . 0 }}" data-initial="{{ if gt (len .) 3 }}{{ index . 3 }}{{ end }}">
+<span class="month">{{ index . 1 }}</span><span class="taskname">{{ index . 2 }}</span>
+<div class="marks" role="group" aria-label="{{ index . 2 }}"><button data-state="done" aria-label="已完成" aria-pressed="false">✓</button><button data-state="miss" aria-label="未完成" aria-pressed="false">×</button></div>
+<details><summary>备注</summary><textarea data-note="{{ index . 0 }}" aria-label="{{ index . 2 }}的备注" placeholder="成果链接、没做完的原因，或下一步……"></textarea></details>
+</div>
+{{ end }}
+<label for="review-{{ $g.id }}">{{ if $i }}季度回看{{ else }}年终回看{{ end }}</label>
+<textarea rows="4" id="review-{{ $g.id }}" data-note="{{ $g.id }}" placeholder="{{ $g.prompt }}"></textarea>
+</section>
+{{ end }}
+</div>
+<script src="/plan.js" defer></script>
+{{ end }}

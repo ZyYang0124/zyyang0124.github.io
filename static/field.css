@@ -49,3 +49,4 @@ main{margin:40px 0 65px}
 .row time{grid-column:1/-1;font-size:13px}strong,article{font-size:17px}
 .photos{columns:1}footer{font-size:12px;gap:12px}h2{font-size:23px}
 }
+@media(max-width:440px){nav{gap:11px;font-size:13px}.brand{font-size:18px}.brand svg{width:21px}}@media(max-width:350px){.brand svg{display:none}nav{gap:8px}}
