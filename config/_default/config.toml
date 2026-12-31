@@ -1,18 +1,11 @@
-# Change baseurl before deploy
 baseurl = "https://zyyang0124.github.io/"
-languageCode = "en-us"
-title = "Yonder Mountain"
+title = "Field & Code"
 
-# Theme i18n support
-# Available values: en, fr, id, ja, ko, pt-br, zh-cn, zh-tw, es, de, nl, it, th, el, uk, ar
-defaultContentLanguage = "en"
+# 站点语言:简体中文(界面文案与主题翻译跟随此设置)
+defaultContentLanguage = "zh-cn"
 
-# Set hasCJKLanguage to true if DefaultContentLanguage is in [zh-cn ja ko]
-# This will make .Summary and .WordCount behave correctly for CJK languages.
-hasCJKLanguage = false
-
-# Change it to your Disqus shortname before using
-disqusShortname = "yondermountain"
+# 内容以中文为主,开启后 .Summary 和 .WordCount 才能正确处理 CJK 文本
+hasCJKLanguage = true
 
 [pagination]
 pagerSize = 5

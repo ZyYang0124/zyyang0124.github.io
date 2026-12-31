@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="intro">
+<div><small>田野与代码　 /　 ZHIYONG YANG</small>
+<h1>你好，我是杨智勇。</h1>
+<p>我在河北大学读生物学博士，研究跳蛛的演化。<br>在野外，我用相机记录它们的颜色和斑纹。回到电脑前，我从基因组里寻找这些差异的来历。</p>
+<a class="link" href="/about/">关于我 ↗</a></div>
+<figure><a href="/gallery/"><img src="/field/mist-farmland.webp" alt="山间云隙洒下阳光，近处是田野"></a><figcaption>云下的田野 <a href="/gallery/">浏览影像 ↗</a></figcaption></figure>
+</section>
+<div class="bar"><h2>最近写作</h2><a href="/writing/">所有文章 →</a></div>
+{{ partial "rows.html" (first 5 (where site.RegularPages "Section" "post").ByDate.Reverse) }}
+{{ end }}

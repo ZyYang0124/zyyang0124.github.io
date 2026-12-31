@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ if eq .Section "gallery" }}
+<h1>影像</h1><div class="photos">{{ range hugo.Data.photos }}
+<figure><a href="/field/{{ index . 0 }}.webp"><img src="/field/{{ index . 0 }}.webp" loading="lazy" alt="{{ index . 1 }}"></a><figcaption>{{ index . 1 }}</figcaption></figure>
+{{ end }}</div>
+{{ else }}
+<div class="bar"><h1>{{ if or (eq .Section "writing") (eq .Section "post") }}文章{{ else }}{{ .Title }}{{ end }}</h1><input type="search" placeholder="搜索标题" aria-label="搜索标题"></div>
+{{ if eq .Section "writing" }}{{ partial "rows.html" (where site.RegularPages "Section" "post").ByDate.Reverse }}{{ else }}{{ partial "rows.html" .Pages.ByDate.Reverse }}{{ end }}
+<p hidden>没有匹配的文章。</p>
+<script>
+const input=document.querySelector('input');
+input.oninput=()=>{
+ for(const row of document.querySelectorAll('.row')) row.hidden=!row.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+ document.querySelector('main p').hidden=!!document.querySelector('.row:not([hidden])')
+}
+</script>{{ end }}{{ end }}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Field & Code · 杨智勇</title>
+<meta name="description" content="{{ .Description | default "杨智勇的个人博客，记录跳蛛、演化生物学、自然摄影与计算实践。" }}">
+<link rel="canonical" href="{{ .Permalink }}"><link rel="alternate" type="application/rss+xml" href="/index.xml">
+<link rel="stylesheet" href="/field.css">
+</head><body>
+<header><a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 26Q14 10 35 12M9 30Q19 17 35 17M19 31Q24 24 34 22M1 14Q9 14 14 17M1 19L7 21"/><circle cx="14" cy="8" r="4.4" fill="#c46a42" stroke="none"/></svg>Field &amp; Code</a>
+<nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/about/" "关于") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}</nav></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer><span>© {{ now.Year }} 杨智勇</span><a href="https://github.com/ZyYang0124">GitHub</a><a href="/index.xml">RSS</a><a href="#">回到顶部 ↑</a></footer>
+</body></html>

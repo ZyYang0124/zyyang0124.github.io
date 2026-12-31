@@ -1,0 +1,6 @@
+{{ define "main" }}
+<article>
+{{ if eq .Section "post" }}<a class="link" href="/writing/">← 所有文章</a>　<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+<h1>{{ .Title }}</h1>{{ .Content }}
+{{ with .PrevInSection }}<hr><a href="{{ .RelPermalink }}">上一篇 · {{ .Title }}</a>{{ end }}
+</article>{{ end }}
