@@ -1,11 +1,55 @@
 {{ define "main" }}
-<section class="intro">
-<div><small>田野与代码　 /　 ZHIYONG YANG</small>
-<h1>你好，我是杨智勇。</h1>
-<p>我在河北大学读生物学博士，研究跳蛛的演化。<br>在野外，我用相机记录它们的颜色和斑纹。回到电脑前，我从基因组里寻找这些差异的来历。</p>
-<a class="link" href="/about/">关于我 ↗</a></div>
-<figure><a href="/gallery/"><img src="/field/mist-farmland.webp" alt="山间云隙洒下阳光，近处是田野"></a><figcaption>云下的田野 <a href="/gallery/">浏览影像 ↗</a></figcaption></figure>
+<style>
+/* 首页的双联照片和题字，其他页面沿用全站排版。 */
+.mast{display:grid;grid-template-columns:43% 57%;align-items:center;margin:0 0 72px}
+.bio{padding-right:13%}
+.bio small{display:flex;gap:14px;align-items:center;font:italic 18px Georgia,serif;letter-spacing:1px}
+.bio small:before{content:"";width:34px;border-top:1px solid}
+.bio h1{font:500 clamp(48px,6.4vw,80px)/1.2 var(--serif);letter-spacing:-.05em;white-space:nowrap;margin:24px 0 32px}
+.bio h1 i{font:inherit;font-size:.67em;color:var(--accent);margin:0 .1em}
+.bio p{font-size:16px;line-height:2.05;margin:0 0 24px;max-width:22em}
+.bio b{font-weight:600}
+.plate{position:relative;padding:0 6% 7% 25%;isolation:isolate}
+.plate a{display:block}
+.plate img{width:100%;object-fit:cover}
+.stem{aspect-ratio: .91;object-position:46% 50%}
+.ridge{position:absolute;left:0;bottom:0;width:48%!important;aspect-ratio:1.55;border:9px solid white}
+.plate:before{content:"";position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#bf5837;top:8%;left:16%;z-index:-1}
+.plate figcaption{position:absolute;right:0;top:0;margin:0;writing-mode:vertical-rl;font:14px var(--serif);letter-spacing:.25em}
+.plate figcaption span{font:italic 13px Georgia,serif;letter-spacing:1px;margin-bottom:14px}
+.plate .browse{position:absolute;bottom:0;right:6%;font-size:13px;letter-spacing:1px}
+.bar h2{display:flex;align-items:center;gap:18px}
+.bar em{font:italic 17px Georgia,serif;color:var(--sub)}
+@media(max-width:800px){
+.mast{display:block;margin-bottom:42px}
+.bio{padding:0}
+.bio small{font-size:16px}
+.bio h1{font-size:clamp(46px,13vw,68px);margin:16px 0 20px}
+.bio p{max-width:32em;margin-bottom:12px}
+.plate{margin:34px auto 0;max-width:500px;padding:0 7% 10% 22%}
+.plate:before{left:13%}
+.stem{aspect-ratio:1.05}
+.ridge{border-width:6px;width:51%!important}
+.plate figcaption{font-size:12px}
+.bar em{font-size:14px}
+}
+</style>
+<section class="mast">
+<div class="bio">
+<small lang="en">Zhiyong Yang</small>
+<h1>田野<i>与</i>代码</h1>
+<p>我是<b>杨智勇</b>，在河北大学读生物学博士。<br>我用相机记录跳蛛身上的颜色与斑纹，也在几十亿个碱基里，寻找它们的演化历史。</p>
+<a class="link" href="/about/">关于我 ↗</a>
+</div>
+<figure class="plate">
+<a href="/gallery/" aria-label="浏览影像：风里的草穗与云下的田野">
+<img class="stem" src="/field/seedheads.webp" alt="浅蓝天空下的草穗" fetchpriority="high">
+<img class="ridge" src="/field/mist-farmland.webp" alt="云隙下的山脊与田野">
+</a>
+<figcaption><span>01 — 02</span>草穗与远山</figcaption>
+<a class="browse" href="/gallery/">浏览影像 ↗</a>
+</figure>
 </section>
-<div class="bar"><h2>最近写作</h2><a href="/writing/">所有文章 →</a></div>
+<div class="bar"><h2>最近写作 <em lang="en">Writing</em></h2><a href="/writing/">所有文章 →</a></div>
 {{ partial "rows.html" (first 5 (where site.RegularPages "Section" "post").ByDate.Reverse) }}
 {{ end }}
