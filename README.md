@@ -23,7 +23,7 @@ GitHub Actions 会自动构建。文章地址为 /p/my-first-post/。日期晚�
 
 ## 网站维护
 
-- 首页文案在 layouts/home.html，关于页在 content/about.md。
+- 首页介绍在 content/_index.md，版式和研究手记在 layouts/home.html，关于页在 content/about.md。
 - 相册在 data/photos.yaml，图片在 static/field，上传前请移除定位信息。
 - 样式在 static/field.css。模板使用 Hugo 原生语法，无需 npm。
 - 本地预览用 hugo server -D，发布检查用 hugo --minify。
