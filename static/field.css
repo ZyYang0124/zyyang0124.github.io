@@ -1,5 +1,4 @@
-:root{color-scheme:light dark;--paper:#faf9f5;--ink:#1a302b;--sub:#616d69;--line:#dcded6;--accent:#a54b2d;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
-@media(prefers-color-scheme:dark){:root{--paper:#14201e;--ink:#f1efe8;--sub:#b0bdb8;--line:#35433f;--accent:#f69e77}}
+:root{color-scheme:light;--paper:#fff;--ink:#1a302b;--sub:#616d69;--line:#dcded6;--accent:#a54b2d;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}
 body{margin:auto;width:min(1080px,88%);background:var(--paper);color:var(--ink);font:17px/1.9 system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
