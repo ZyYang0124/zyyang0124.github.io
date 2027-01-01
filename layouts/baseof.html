@@ -6,8 +6,12 @@
 <link rel="canonical" href="{{ .Permalink }}"><link rel="alternate" type="application/rss+xml" href="/index.xml">
 <link rel="stylesheet" href="/field.css">
 {{ if eq .Layout "plan" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="/plan.css">{{ end }}{{ if eq .Layout "cv" }}<link rel="stylesheet" href="/cv.css">{{ end }}</head><body>
-<header><a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 26Q14 10 35 12M9 30Q19 17 35 17M19 31Q24 24 34 22M1 14Q9 14 14 17M1 19L7 21"/><circle cx="14" cy="8" r="4.4" fill="#c46a42" stroke="none"/></svg>Field &amp; Code</a>
-<nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/plan/" "计划") (slice "/about/" "关于") (slice "/cv/" "CV") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}</nav></header>
+<header><a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g stroke-linecap="round"><path d="M3 23Q13 3 34 6M5 27Q16 9 33 10M11 29Q20 16 32 15M20 29Q25 22 31 21"/></g><circle cx="6" cy="7" r="3.5" fill="var(--coral)" stroke="none"/></svg>Field &amp; Code</a>
+<nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/plan/" "计划") (slice "/about/" "关于") (slice "/cv/" "CV") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}</nav>
+<svg class="horizon" viewBox="0 0 1080 18" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sky"><stop stop-color="#76508c"/><stop offset=".54" stop-color="#c76883"/><stop offset=".8" stop-color="#ec7864"/><stop offset="1" stop-color="#85558c"/></linearGradient></defs>
+<path d="M0 10 C230 10 320 5 504 10 S760 16 906 9 S1010 7 1080 9" fill="none" stroke="url(#sky)" opacity=".55"/>
+</svg></header>
 <main>{{ block "main" . }}{{ end }}</main>
 <footer><span>© {{ now.Year }} 杨智勇</span><a href="https://github.com/ZyYang0124">GitHub</a><a href="/index.xml">RSS</a><a href="#">回到顶部 ↑</a></footer>
 </body></html>

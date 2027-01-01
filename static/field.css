@@ -1,10 +1,10 @@
-:root{color-scheme:light;--paper:#fff;--ink:#1a302b;--sub:#616d69;--line:#dcded6;--accent:#a54b2d;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+:root{color-scheme:light;--paper:#fff;--ink:#30293e;--sub:#696174;--line:#eae5ed;--accent:#a43e57;--coral:#df655c;--violet:#78518a;--dusk:linear-gradient(145deg,#67477e 5%,#ad547e 46%,#e36460 76%,#ff9e76);--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}
 body{margin:auto;width:min(1080px,88%);background:var(--paper);color:var(--ink);font:17px/1.9 system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover,a[aria-current],.link,article a{color:var(--accent)}
 header,footer,nav,.brand,.bar,figcaption{display:flex;align-items:center;justify-content:space-between}
-header{height:96px;border-bottom:1px solid var(--line)}
+header{height:96px;position:relative}
 .brand{gap:10px;font: bold 26px var(--serif);letter-spacing:-1px}
 nav{gap:36px;font-size:16px}
 main{min-height:65vh;margin:64px 0 100px}
@@ -19,7 +19,7 @@ h2{font-size:27px}
 figure{margin:0}img{display:block;max-width:100%;height:auto}
 figure img{width:100%}
 figcaption{margin-top:10px;font-size:13px}
-.bar{border-bottom:1px solid var(--ink)}
+.bar{border-bottom:1px solid;border-image:linear-gradient(90deg,var(--violet),var(--coral) 32%,var(--line) 88%) 1}
 .row{display:grid;grid-template-columns:130px 1fr auto;align-items:baseline;padding:21px 0;border-bottom:1px solid var(--line);line-height:1.6}
 [hidden]{display:none}
 strong{font-size:18px;font-weight:500}
@@ -50,3 +50,18 @@ main{margin:40px 0 65px}
 .photos{columns:1}footer{font-size:12px;gap:12px}h2{font-size:23px}
 }
 @media(max-width:440px){nav{gap:11px;font-size:13px}.brand{font-size:18px}.brand svg{width:21px}}@media(max-width:350px){.brand svg{display:none}nav{gap:8px}}
+
+::selection{background:#f7dce4;color:#32213f}
+.horizon{position:absolute;bottom:-8px;left:0;width:100%;height:18px;pointer-events:none}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:50%;bottom:-7px;width:7px;height:7px;background:var(--coral);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);opacity:0;transform:translateX(-50%)}
+nav a:is([aria-current],:hover,:focus-visible):after{opacity:1}
+.brand{color:var(--ink)}
+.brand svg{color:var(--violet)}
+footer:before{content:"✦";color:var(--violet);font-size:12px}
+@media(max-width:480px){footer:before{display:none}}
+@media(prefers-reduced-motion:no-preference){
+nav a:after{transition:opacity .6s ease}
+body:has(#tide[aria-pressed=true]) .horizon{animation:swell 8.4s ease-in-out infinite}
+@keyframes swell{50%{transform:scaleY(.34) translateY(2px);opacity:.55}}
+}
