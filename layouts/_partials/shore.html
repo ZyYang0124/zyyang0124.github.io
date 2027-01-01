@@ -1,0 +1,19 @@
+<template id="shore">
+<svg class="shore-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<g transform="rotate(-18 12 12)">
+<path d="M9 19 2 11Q0 7 5 7Q5 3 9 4Q12 0 15 4Q19 3 19 7Q24 7 22 11L15 19L16 21H8Z"/>
+<path d="M5 7 10 17M9 4 11 17M15 4 13 17M19 7 14 17"/>
+</g>
+<g transform="rotate(18 12 12)">
+<path d="M12 1Q13 1 15 9Q23 8 23 10L16 14Q19 23 17 22L12 17Q4 24 5 21L8 14Q0 10 1 9L9 9Q11 1 12 1Z"/>
+<circle cx="12" cy="12" r="1"/>
+</g>
+</svg>
+</template>
+<script>
+document.querySelectorAll('footer,.bar').forEach(line=>{
+ const icon=document.querySelector('#shore').content.firstElementChild.cloneNode(true)
+ icon.children[Math.floor(Math.random()*2)].remove()
+ line.append(icon)
+})
+</script>

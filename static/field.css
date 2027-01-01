@@ -95,5 +95,12 @@ radial-gradient(circle at 96% 34%,#ffffff80 .8px,transparent 1.4px)}
 .palms{display:none}
 @media screen{
 .dusk main{margin-bottom:40px}
-.dusk .palms{display:block;margin:0 0 -1px auto;width:clamp(205px,26vw,306px);height:auto;color:#100d21;pointer-events:none;background:radial-gradient(ellipse 50% 75% at 53% 73%,#ee707c50,transparent)}
+.dusk .palms{display:block;margin:0 0 -1px auto;width:clamp(60px,8vw,92px);height:auto;color:#000;fill:#000;pointer-events:none;background:radial-gradient(ellipse 50% 75% at 53% 73%,#ee707c50,transparent)}
+}
+.palms path,.palms circle,.palms use{fill:#000}
+footer,.bar{position:relative}
+.shore-mark{display:none}
+@media screen{
+.dusk .shore-mark{display:block;position:absolute;width:15px;height:15px;right:clamp(75px,10vw,114px);top:-16px;color:#ffc1a8;opacity:.78;pointer-events:none}
+.dusk .bar .shore-mark{top:auto;bottom:1px;right:8px;width:13px;height:13px}
 }

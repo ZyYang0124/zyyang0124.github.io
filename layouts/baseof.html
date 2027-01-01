@@ -5,7 +5,7 @@
 <meta name="description" content="{{ .Description | default "杨智勇的个人博客，记录跳蛛、演化生物学、自然摄影与计算实践。" }}">
 <link rel="canonical" href="{{ .Permalink }}"><link rel="alternate" type="application/rss+xml" href="/index.xml">
 <script>try{if(localStorage.getItem('field.theme')==='dusk') document.documentElement.classList.add('dusk')}catch{}</script>
-<link rel="stylesheet" href="/field.css?v=dusk1">
+<link rel="stylesheet" href="/field.css?v=shore2">
 {{ if eq .Layout "plan" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="/plan.css">{{ end }}{{ if eq .Layout "cv" }}<link rel="stylesheet" href="/cv.css">{{ end }}</head><body>
 <header><a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g stroke-linecap="round"><path d="M3 23Q13 3 34 6M5 27Q16 9 33 10M11 29Q20 16 32 15M20 29Q25 22 31 21"/></g><circle cx="6" cy="7" r="3.5" fill="var(--coral)" stroke="none"/></svg>Field &amp; Code</a>
 <nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/plan/" "计划") (slice "/about/" "关于") (slice "/cv/" "CV") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}<button id="theme" type="button" aria-label="夜间模式" hidden>
@@ -36,4 +36,4 @@
 </svg></header>
 <main>{{ block "main" . }}{{ end }}</main>
 {{ partial "palms.html" . }}<footer><span>© {{ now.Year }} 杨智勇</span><a href="https://github.com/ZyYang0124">GitHub</a><a href="/index.xml">RSS</a><a href="#">回到顶部 ↑</a></footer>
-</body></html>
+{{ partial "shore.html" . }}</body></html>
