@@ -13,8 +13,8 @@
 .plate a{display:block}
 .plate img{width:100%;object-fit:cover}
 .stem{aspect-ratio: .91;object-position:46% 50%}
-.ridge{position:absolute;left:0;bottom:0;width:48%!important;aspect-ratio:1.55;border:9px solid white}
-.plate:before{content:"";position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#bf5837;top:8%;left:16%;z-index:-1}
+.ridge{overflow:hidden;position:absolute;left:0;bottom:0;width:48%!important;aspect-ratio:1.55;border:9px solid white}
+.plate:before{content:"";position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#784e88,#ec705b 78%);top:8%;left:16%;z-index:-1}
 .plate figcaption{position:absolute;right:0;top:0;margin:0;writing-mode:vertical-rl;font:14px var(--serif);letter-spacing:.25em}
 .plate figcaption span{font:italic 13px Georgia,serif;letter-spacing:1px;margin-bottom:14px}
 .plate .browse{position:absolute;bottom:0;right:6%;font-size:13px;letter-spacing:1px}
@@ -52,6 +52,23 @@
 .trail{display:block}.trail>div+div{margin-top:32px}
 #research{margin-top:30px}
 }
+body{--ink:#30263d;--sub:#695e72;--accent:#aa414f;--line:#e9e2ea}
+.brand circle{fill:#cd505a}
+.ridge img{height:100%;object-position:center bottom;transform:scale(1.85);transform-origin:20% 99%}
+#tide{display:flex;align-items:center;gap:8px;position:absolute;bottom:0;right:6%;padding:4px 0;border:0;background:none;color:var(--accent);font:15px var(--serif);cursor:pointer}
+#tide svg{width:32px;height:20px;stroke:currentColor;stroke-width:1.6}
+#tide line{transform-origin:center}
+#tide[aria-pressed=true] line{animation:surf 1.6s ease-in-out infinite alternate}
+#tide line:nth-child(even){animation-delay:-1s}
+@keyframes surf{to{transform:scaleY(.3)}}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stars b{position:absolute;width:2px;height:2px;background:white;box-shadow:0 0 4px white;border-radius:100%;animation:glimmer 6s ease-in-out infinite alternate}
+.stars b:nth-child(1){left:35%;top:11%}
+.stars b:nth-child(2){left:52%;top:6%;animation-delay:-4s}
+.stars b:nth-child(3){left:43%;top:20%;animation-delay:-2s}
+@keyframes glimmer{0%,25%{opacity:.12}85%,100%{opacity:.86}}
+@media(prefers-reduced-motion:reduce){.stars b,#tide[aria-pressed=true] line{animation:none}}
+@media(max-width:800px){.plate{padding-bottom:13%}}
 </style>
 <section class="mast">
 <div class="bio">
@@ -61,13 +78,14 @@
 <div class="quick"><a href="#writing">读文章 ↓</a><a href="#research">看研究 ↓</a><a href="/about/">关于我 ↗</a><a href="mailto:yangzy0124@gmail.com">写信 ↗</a></div>
 </div>
 <figure class="plate">
-<a href="/gallery/" aria-label="浏览影像：风里的草穗与云下的田野">
-<img class="stem" src="/field/seedheads.webp" alt="浅蓝天空下的草穗" fetchpriority="high">
-<img class="ridge" src="/field/mist-farmland.webp" alt="云隙下的山脊与田野">
-</a>
-<figcaption><span>01 — 02</span>草穗与远山</figcaption>
-<a class="browse" href="/gallery/">浏览影像 ↗</a>
+<img class="stem" src="/field/dusk.webp" alt="紫红暮色中的椰树剪影与海岸" fetchpriority="high">
+<span class="stars" aria-hidden="true"><b></b><b></b><b></b></span>
+<span class="ridge"><img src="/field/dusk.webp" alt=""></span>
+<figcaption><span>01 — 02</span>暮色与潮汐</figcaption>
+<button type="button" id="tide" aria-pressed="false" title="合成海浪声">
+<svg viewBox="0 0 32 20" aria-hidden="true">{{ range $i,$h := slice 2 5 8 4 7 5 2 }}<line x1="{{ add 1 (mul 5 $i) }}" x2="{{ add 1 (mul 5 $i) }}" y1="{{ sub 10 $h }}" y2="{{ add 10 $h }}"/>{{ end }}</svg><span>听潮</span></button>
 </figure>
+<script src="/tide.js" defer></script>
 </section>
 <section id="writing">
 <div class="bar"><h2>最近写作 <em lang="en">Writing</em></h2><a href="/writing/">所有文章 →</a></div>
