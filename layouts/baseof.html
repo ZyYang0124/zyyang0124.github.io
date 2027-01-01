@@ -4,10 +4,32 @@
 <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Field & Code · 杨智勇</title>
 <meta name="description" content="{{ .Description | default "杨智勇的个人博客，记录跳蛛、演化生物学、自然摄影与计算实践。" }}">
 <link rel="canonical" href="{{ .Permalink }}"><link rel="alternate" type="application/rss+xml" href="/index.xml">
-<link rel="stylesheet" href="/field.css">
+<script>try{if(localStorage.getItem('field.theme')==='dusk') document.documentElement.classList.add('dusk')}catch{}</script>
+<link rel="stylesheet" href="/field.css?v=dusk1">
 {{ if eq .Layout "plan" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="/plan.css">{{ end }}{{ if eq .Layout "cv" }}<link rel="stylesheet" href="/cv.css">{{ end }}</head><body>
 <header><a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g stroke-linecap="round"><path d="M3 23Q13 3 34 6M5 27Q16 9 33 10M11 29Q20 16 32 15M20 29Q25 22 31 21"/></g><circle cx="6" cy="7" r="3.5" fill="var(--coral)" stroke="none"/></svg>Field &amp; Code</a>
-<nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/plan/" "计划") (slice "/about/" "关于") (slice "/cv/" "CV") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}</nav>
+<nav>{{ range slice (slice "/writing/" "文章") (slice "/gallery/" "影像") (slice "/plan/" "计划") (slice "/about/" "关于") (slice "/cv/" "CV") }}<a href="{{ index . 0 }}" {{ if or (eq $.RelPermalink (index . 0)) (and (eq $.Section "post") (eq (index . 0) "/writing/")) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>{{ end }}<button id="theme" type="button" aria-label="夜间模式" hidden>
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="moon"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></g>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button></nav>
+<script>
+(()=>{
+ const button=document.querySelector('#theme'), root=document.documentElement
+ function apply(on){
+   root.classList.toggle('dusk',on)
+   button.setAttribute('aria-pressed',String(on))
+   button.title=on?'切换到日间模式':'切换到夜间模式'
+ }
+ apply(root.classList.contains('dusk'))
+ button.hidden=false
+ button.onclick=()=>{
+   const on=!root.classList.contains('dusk')
+   apply(on)
+   try{localStorage.setItem('field.theme',on?'dusk':'day')}catch{}
+ }
+ window.addEventListener('storage',e=>{if(e.key==='field.theme')apply(e.newValue==='dusk')})
+})()
+</script>
 <svg class="horizon" viewBox="0 0 1080 18" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="sky"><stop stop-color="#76508c"/><stop offset=".54" stop-color="#c76883"/><stop offset=".8" stop-color="#ec7864"/><stop offset="1" stop-color="#85558c"/></linearGradient></defs>
 <path d="M0 10 C230 10 320 5 504 10 S760 16 906 9 S1010 7 1080 9" fill="none" stroke="url(#sky)" opacity=".55"/>

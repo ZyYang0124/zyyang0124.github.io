@@ -65,3 +65,30 @@ nav a:after{transition:opacity .6s ease}
 body:has(#tide[aria-pressed=true]) .horizon{animation:swell 8.4s ease-in-out infinite}
 @keyframes swell{50%{transform:scaleY(.34) translateY(2px);opacity:.55}}
 }
+#theme{border:0;padding:7px;margin:0 -6px 0 0;background:none;color:var(--violet);cursor:pointer}
+#theme svg{display:block}
+#theme:hover{color:var(--accent)}
+html:not(.dusk) .sun,.dusk .moon{display:none}
+@media(max-width:540px){nav{gap:10px;font-size:14px}.brand{font-size:18px}.brand svg{width:23px}}
+@media(max-width:435px){header{flex-wrap:wrap;height:auto;padding:15px 0 10px;gap:5px}nav{width:100%;font-size:15px}.brand svg{display:block}.brand{font-size:21px}}
+@media screen{
+html.dusk{color-scheme:dark;--paper:#24182f;--ink:#fff4ee;--sub:#e3cedf;--line:#ffffff35;--accent:#ffbbac;--violet:#d8baff;--coral:#ff9986;--dusk:linear-gradient(145deg,#bf99ef,#ff93aa 56%,#ffbf92);background:#1c152c}
+.dusk body{background:transparent}
+.dusk body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 76% 46% at 99% 76%,#d545584d,transparent),
+radial-gradient(ellipse 72% 57% at 4% 8%,#8156b54d,transparent),
+linear-gradient(171deg,#211934 2%,#40234f 36%,#642c4a 59%,#482039 69%,#20172f 92%)}
+.dusk body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+radial-gradient(circle at 9% 21%,#ffe3d9aa 1px,transparent 1.6px),
+radial-gradient(circle at 27% 7%,#ffffff70 .8px,transparent 1.5px),
+radial-gradient(circle at 72% 17%,#ffe3d999 1px,transparent 1.7px),
+radial-gradient(circle at 96% 34%,#ffffff80 .8px,transparent 1.4px)}
+.dusk body:has(article):before{filter:brightness(.7)}
+.dusk .ridge{border-color:#492442}
+.dusk .planner button,.dusk .planner textarea,.dusk .tabs{background:var(--paper)}
+.dusk .planner [data-state=done][aria-pressed=true]{background:#644396}
+.dusk .planner [data-state=miss][aria-pressed=true]{background:#a33854}
+.dusk ::placeholder{color:#cfb8ce}
+.dusk pre{background:#191426}
+.dusk .horizon{filter:brightness(1.65)}
+}
