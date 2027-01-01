@@ -92,3 +92,8 @@ radial-gradient(circle at 96% 34%,#ffffff80 .8px,transparent 1.4px)}
 .dusk pre{background:#191426}
 .dusk .horizon{filter:brightness(1.65)}
 }
+.palms{display:none}
+@media screen{
+.dusk main{margin-bottom:40px}
+.dusk .palms{display:block;margin:0 0 -1px auto;width:clamp(205px,26vw,306px);height:auto;color:#100d21;pointer-events:none;background:radial-gradient(ellipse 50% 75% at 53% 73%,#ee707c50,transparent)}
+}

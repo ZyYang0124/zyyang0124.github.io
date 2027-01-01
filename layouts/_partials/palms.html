@@ -1,0 +1,29 @@
+<svg class="palms" viewBox="0 0 340 190" aria-hidden="true" focusable="false" fill="currentColor">
+  <defs>
+    <g id="frond">
+      <path d="M0 0Q34-37 78 1Q37-31 1 4Z"/>
+      {{ range $i := seq 2 3 71 }}
+        {{ $t := div (float $i) 78.0 }}
+        {{ $y := mul -69 $t (sub 1 $t) }}
+        {{ $h := add 3 (mul 14 (math.Sin (mul 3.14 $t))) (mod $i 4) }}
+        <path transform="translate({{ $i }} {{ $y }}) scale(1 {{ div $h 18 }})" d="M0 0Q6 6 7 18Q8 9 3 -1Z"/>
+      {{ end }}
+    </g>
+    <g id="crown">
+      <use href="#frond" transform="rotate(-44) scale(.62 .7)"/>
+      <use href="#frond" transform="scale(-.76 .7) rotate(-27)"/>
+      <use href="#frond" transform="rotate(-12) scale(.92 .88)"/>
+      <use href="#frond" transform="scale(-1 1) rotate(3)"/>
+      <use href="#frond" transform="rotate(22) scale(.85)"/>
+      <use href="#frond" transform="scale(-.88 .95) rotate(36)"/>
+      <use href="#frond" transform="rotate(58) scale(.65 .75)"/>
+      <use href="#frond" transform="scale(-.58 .7) rotate(71)"/>
+      <circle r="6"/>
+    </g>
+  </defs>
+  <path d="M20 190Q117 181 162 182T254 177Q305 177 340 190Z"/>
+  <path d="M178 186C176 126 150 82 100 56L103 52C157 78 186 125 193 186Z"/>
+  <use href="#crown" transform="translate(101 54) rotate(5)"/>
+  <path d="M211 183Q214 127 268 94L266 91Q209 122 200 184Z"/>
+  <use href="#crown" transform="translate(267 93) rotate(-12) scale(-.74 .74)"/>
+</svg>

@@ -35,5 +35,5 @@
 <path d="M0 10 C230 10 320 5 504 10 S760 16 906 9 S1010 7 1080 9" fill="none" stroke="url(#sky)" opacity=".55"/>
 </svg></header>
 <main>{{ block "main" . }}{{ end }}</main>
-<footer><span>© {{ now.Year }} 杨智勇</span><a href="https://github.com/ZyYang0124">GitHub</a><a href="/index.xml">RSS</a><a href="#">回到顶部 ↑</a></footer>
+{{ partial "palms.html" . }}<footer><span>© {{ now.Year }} 杨智勇</span><a href="https://github.com/ZyYang0124">GitHub</a><a href="/index.xml">RSS</a><a href="#">回到顶部 ↑</a></footer>
 </body></html>
