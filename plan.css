@@ -1,0 +1,25 @@
+.planner{max-width:840px;margin:auto}
+.planner>p{font-size:16px}
+.planner .hint,.counts,.month,.planner summary,#save{font-size:14px;color:var(--sub)}
+.planner .hint{margin:2px 0}
+.actions,.tabs,.marks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{margin:18px 0}
+.planner button,.planner textarea{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:4px}
+.planner button{cursor:pointer;font-size:14px;padding:7px 12px}
+.planner button:hover,.planner textarea:focus{border-color:var(--accent)}
+.tabs{position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--line);justify-content:space-around}
+.tabs a{padding:10px 3%;font:18px/2 Georgia,serif}
+.tabs [aria-current]{color:var(--accent);box-shadow:inset 0 -2px}
+.planner section{scroll-margin-top:70px;margin:44px 0 68px}
+.planner h2{margin:0 0 8px}
+.planner em{color:var(--accent);margin-right:18px}
+.planner progress{width:100%;height:6px;accent-color:var(--violet);display:block;margin:12px 0}
+.task{display:grid;grid-template-columns:76px 1fr auto;align-items:center;padding:16px 0 10px;border-bottom:1px solid var(--line);gap:2px 10px}
+.marks button{width:40px;height:40px;padding:0;font-size:21px}
+.marks [aria-pressed=true]{background:var(--violet);color:white}
+.marks [data-state=miss][aria-pressed=true]{background:var(--accent)}
+.task details{grid-column:2/-1}
+.planner summary{cursor:pointer;width:fit-content}
+.planner label{display:block;margin:22px 0 6px;font-weight:600}
+.planner textarea{box-sizing:border-box;padding:12px;width:100%;resize:vertical;font-size:16px;display:block}
+@media(max-width:600px){.task{grid-template-columns:1fr auto}.taskname{grid-column:1}.marks{grid-column:2;grid-row:1/3}.task details{grid-column:1/-1}.planner h2{font-size:21px}.planner button{padding:4px 7px}.tabs a{padding:10px 2%}}
