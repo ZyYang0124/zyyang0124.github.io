@@ -3,7 +3,7 @@ title: 杨智勇 · Academic CV
 layout: cv
 description: 杨智勇，河北大学博士研究生。演化基因组学、蜘蛛分类学与系统发育。
 ---
-# 杨智勇 · Zhiyong Yang
+# 杨智勇
 
 河北大学生命科学学院　博士研究生　·　中国，保定
 
